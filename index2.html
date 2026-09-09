@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Trang Giới Thiệu Bản Thân</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            transition: background-color 0.3s;
+        }
+        header, nav, main, footer {
+            margin-bottom: 20px;
+            padding: 15px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        nav a {
+            margin-right: 15px;
+        }
+    </style>
+</head>
+<body>
+
+    
+    <header>
+        <h1>Trang Giới Thiệu Cá Nhân</h1>
+        
+        <p id="chao-mung">Đang tải lời chào...</p>
+    </header>
+
+    <nav>
+        <a href="#">Trang chủ</a>
+        <a href="#">Thông tin</a>
+        <a href="#">Liên hệ</a>
+    </nav>
+
+    <main>
+        <h2>Thông tin bản thân</h2>
+        <p>Họ và tên: Đinh Văn Thặng</p>
+        <p>Mã sinh viên: B25DCCC221</p>
+        <p>Lớp: Lập trình Web - RIPT1306</p>
+
+        
+        <button id="btn-doi-mau">Đổi màu nền</button>
+    </main>
+
+    <footer>
+        <p>PTIT - Lập trình Web</p>
+    </footer>
+
+    <script>
+        
+        
+        var hienTai = new Date();
+        var gio = hienTai.getHours();
+        var theChaoMung = document.getElementById("chao-mung");
+
+        if (gio >= 5 && gio < 12) {
+            theChaoMung.innerText = "Chào buổi sáng!";
+        } else if (gio >= 12 && gio < 18) {
+            theChaoMung.innerText = "Chào buổi chiều!";
+        } else {
+            theChaoMung.innerText = "Chào buổi tối!";
+        }
+
+        
+        var nutDoiMau = document.getElementById("btn-doi-mau");
+        var laMauToi = false;
+
+        nutDoiMau.addEventListener("click", function() {
+            if (!laMauToi) {
+                document.body.style.backgroundColor = "#222222";
+                document.body.style.color = "#ffffff";
+                laMauToi = true;
+            } else {
+                document.body.style.backgroundColor = "#ffffff";
+                document.body.style.color = "#000000";
+                laMauToi = false;
+            }
+        });
+    </script>
+
+</body>
+</html>
